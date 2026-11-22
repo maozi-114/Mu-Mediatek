@@ -17,6 +17,10 @@ The previously cited `usb20/mt6765/usb20_phy.c` was not the original kernel's se
 - Original FDT efuse `0x11c501ac & 0x1f` applied to INTR_CAL as `phy_efuse_set` does; zero raw efuse preserves inherited trim.
 - Original frequency-meter HS slew calibration with bounded 200us wait, default4 when frequency count is zero, and oscillator/meter cleanup. No optional device-tree eye overrides exist in the original node.
 
+## Event-time diagnostics and limits
+
+Initialization emits one read-only register snapshot. Read-only `ReadyToBoot` and `ExitBootServices` callbacks emit the same bounded snapshot; they do not reinitialize PHY, allocate memory, poll, or modify controller state. This is diagnostic visibility only and cannot make Windows enumerate a device.
+
 ## Verification and limits
 
 `python3 Platforms/KeenPlus/U3Pkg/Tests/test_usb_safe.py` compiles and executes production C with UBSan and strict MMIO mocks. It checks PMIC/rail/PLL/gate rejection before PHY access/DBG2, TPL transaction serialization, clock enable polarity/update addresses, original TPHY/device/efuse/slew register results, frequency count and default paths, and successful readiness publication. No complete UEFI build or physical USB/KDNET connection is claimed by this test. Readiness observes inherited register state; it does not measure analog rail voltages or prove USB signal integrity.
