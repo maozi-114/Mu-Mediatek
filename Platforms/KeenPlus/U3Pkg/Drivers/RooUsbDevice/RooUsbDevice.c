@@ -28,6 +28,7 @@
 #define U3_INFRA_ICUSB (1U << 8)
 
 EFI_STATUS EFIAPI U3UsbPublishDbg2 (VOID);
+VOID U3UsbRunEnumTest (VOID);
 STATIC UINT32 mUsbLastWacs;
 STATIC EFI_GUID mUsbReadyToBootGuid = { 0x7ce88fb3, 0x4bd7, 0x4679, { 0x87, 0xa8, 0xa8, 0xd8, 0xde, 0xe5, 0x0d, 0x2b } };
 STATIC EFI_EVENT mUsbReadyToBootEvent;
@@ -330,6 +331,7 @@ RooUsbDeviceEntry (IN EFI_HANDLE ImageHandle, IN EFI_SYSTEM_TABLE *SystemTable)
     return Status;
   }
   U3UsbReadOnlyDiagnostic ("initialized");
+  U3UsbRunEnumTest ();
   U3UsbInstallDiagnostics ();
   Status = U3UsbPublishDbg2 ();
   if (EFI_ERROR (Status)) DEBUG ((DEBUG_ERROR, "[U3:USB] fail=dbg2 status=%r\n", Status));
