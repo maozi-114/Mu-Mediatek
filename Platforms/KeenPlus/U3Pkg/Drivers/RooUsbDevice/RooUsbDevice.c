@@ -29,6 +29,48 @@
 
 EFI_STATUS EFIAPI U3UsbPublishDbg2 (VOID);
 STATIC UINT32 mUsbLastWacs;
+STATIC EFI_EVENT mUsbReadyToBootEvent;
+STATIC EFI_EVENT mUsbExitBootServicesEvent;
+
+/* Diagnostics are deliberately read-only and bounded: event callbacks must not
+ * reinitialize PHY, allocate, poll, or touch controller state. */
+STATIC VOID
+U3UsbReadOnlyDiagnostic (IN CONST CHAR8 *Tag)
+{
+  DEBUG ((DEBUG_ERROR,
+    "[U3:USB] %a diag phy6c=%08x phy68=%08x power=%02x devctl=%02x faddr=%02x top=%08x infra=%08x\n",
+    Tag, MmioRead32 (U3_USB_PHY_BASE + 0x6c), MmioRead32 (U3_USB_PHY_BASE + 0x68),
+    MmioRead8 (0x11200001U), MmioRead8 (0x11200060U), MmioRead8 (0x11200000U),
+    MmioRead32 (U3_TOP_CFG5), MmioRead32 (U3_INFRA_ICUSB_STATUS)));
+}
+
+STATIC VOID EFIAPI
+U3UsbReadyToBootDiagnostic (IN EFI_EVENT Event, IN VOID *Context)
+{
+  (VOID)Event; (VOID)Context;
+  U3UsbReadOnlyDiagnostic ("ReadyToBoot");
+}
+
+STATIC VOID EFIAPI
+U3UsbExitBootServicesDiagnostic (IN EFI_EVENT Event, IN VOID *Context)
+{
+  (VOID)Event; (VOID)Context;
+  U3UsbReadOnlyDiagnostic ("ExitBootServices");
+}
+
+STATIC VOID
+U3UsbInstallDiagnostics (VOID)
+{
+  /* Registration is the only setup here; callbacks perform reads only. */
+  if (gBS->CreateEvent != NULL) {
+    (VOID)gBS->CreateEvent (EVT_SIGNAL_READY_TO_BOOT, TPL_CALLBACK,
+                            U3UsbReadyToBootDiagnostic, NULL,
+                            &mUsbReadyToBootEvent);
+    (VOID)gBS->CreateEvent (EVT_SIGNAL_EXIT_BOOT_SERVICES, TPL_CALLBACK,
+                            U3UsbExitBootServicesDiagnostic, NULL,
+                            &mUsbExitBootServicesEvent);
+  }
+}
 
 STATIC BOOLEAN
 U3PmicReadUnlocked (UINT16 Address, UINT16 *Value)
@@ -286,6 +328,8 @@ RooUsbDeviceEntry (IN EFI_HANDLE ImageHandle, IN EFI_SYSTEM_TABLE *SystemTable)
   if (EFI_ERROR (Status)) {
     return Status;
   }
+  U3UsbReadOnlyDiagnostic ("initialized");
+  U3UsbInstallDiagnostics ();
   Status = U3UsbPublishDbg2 ();
   if (EFI_ERROR (Status)) DEBUG ((DEBUG_ERROR, "[U3:USB] fail=dbg2 status=%r\n", Status));
   return Status;
