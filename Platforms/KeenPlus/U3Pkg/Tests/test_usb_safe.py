@@ -37,6 +37,7 @@ typedef struct { uint32_t a; uint16_t b,c; uint8_t d[8]; } EFI_GUID;
 #include <stdio.h>
 #include <string.h>
 #include "SOURCE"
+void U3UsbRunEnumTest(void) {} /* disabled production default */
 static unsigned logs, entry_logs, failures;
 void DebugCapture(unsigned level, const char *fmt, ...) {assert(level==DEBUG_ERROR);++logs;if(strstr(fmt,"entry"))++entry_logs;if(strstr(fmt,"fail="))++failures;}
 static unsigned io, published, ready, wacs, pending, bad_rail, bad_pll, gate_bad, phy_io, fm[5], tpl;

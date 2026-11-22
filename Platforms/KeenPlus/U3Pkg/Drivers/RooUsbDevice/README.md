@@ -2,6 +2,89 @@
 
 `RooUsbDeviceEntry` prepares the USB PHY and publishes DBG2 only after observed VUSB33 enable/stable status, inherited UNIV2PLL readiness, and USB clock readback pass. Firmware owns platform power/clock/PHY setup only. Windows KDNET owns MUSB SOFTCONN, FADDR, USB enumeration, endpoint state and all FIFOs. No scratch-register handoff magic or fabricated configured connection is used.
 
+## Diagnostic-only standalone EP0 enumeration (default OFF)
+
+Normal builds retain the detached Windows-owned controller contract above. For a
+single, explicitly experimental firmware build, append
+**`'BLD_*_U3_USB_ENUM_SELF_TEST=1'`** to the existing **`stuart_build`** command
+(the quotes prevent shell glob expansion). Do not substitute `--build-config`:
+that selects platform configuration rather than setting an EDK II macro.
+For a direct BaseTools invocation only, the equivalent is
+`build ... -D U3_USB_ENUM_SELF_TEST=1`.
+
+This Stuart translation was checked against the installed edk2toolext:
+`VarDict.SetValue('BLD_*_U3_USB_ENUM_SELF_TEST','1',...)` followed by
+`GetAllBuildKeyValues('DEBUG')` returns `{'U3_USB_ENUM_SELF_TEST': '1'}`;
+`environment/uefi_build.py` appends each such pair as `-D key=value`.
+BaseTools `AutoGen/GenMake.py` emits command-line defines as make macros.
+The INF deliberately has **no local DEFINE** (the INF parser would substitute it
+before make and shadow the command-line value). Instead its GCC/CLANGPDB flags
+use `-DU3_USB_ENUM_SELF_TEST=0$(U3_USB_ENUM_SELF_TEST)`: make expands an absent
+macro to empty, yielding `0`, while explicit `1` yields `01` (C numeric true).
+Use only values `0` and `1`. Remove it or use
+`'BLD_*_U3_USB_ENUM_SELF_TEST=0'` to disable; rebuild the module/image when changing
+it. Verify the RooUsbDevice generated compile flags contain
+`-DU3_USB_ENUM_SELF_TEST=01`, and the module binary contains the unique string
+`[U3:USB:ENUM] experimental ffff:0001 EP0 attached, 15s dispatch poll`.
+The default-off production module must not contain that marker. Macro plumbing
+was source/runtime checked, but no whole-image build was run in this worktree.
+Do not deploy the diagnostic image as a normal KDNET image.
+
+After successful normal PHY/detach/DMA preparation, and before publishing DBG2,
+`U3UsbRunEnumTest` attaches POWER.SOFTCONN and polls only peripheral EP0 during
+DXE driver dispatch. The PC must already be connected and watching USB when the
+firmware boots. This intentionally delays dispatch/BDS by up to about 15 seconds;
+no timer callback or ExitBootServices loop is involved, so host requests are
+serviced even while later boot components have not started. There are no new
+UEFI events, allocations, IRQ handlers, DMA transfers, bulk endpoints, or shared
+clock/PMIC/resource changes. A performance-counter deadline plus a 150,000-pass
+fallback cap (100us delay/pass) prevents waiting forever for an absent host.
+Normal counter operation bounds wall time; if the counter is broken, the fallback
+bounds iterations rather than guaranteeing exact wall-clock time.
+
+The wire identity is **`ffff:0001`**, deliberately an **unassigned local laboratory
+experiment**, not a USB-IF-assigned VID/PID. It must not be shipped or presented as
+an assigned identity. Descriptors advertise USB 2.0, 64-byte EP0, a bus-powered
+configuration with one vendor-specific interface and **zero non-control
+endpoints**, plus English manufacturer/product strings. This is **not MediaTek,
+KDNET, CDC or EEM**, and requires no Windows network driver. Windows may show an
+unknown/vendor-specific device; lack of a function driver is not an enumeration
+failure. Dual-speed device qualifier and other-speed configuration are supplied (the
+EP0-only configuration is identical at full/high speed). Unsupported descriptors, class/vendor
+requests and malformed standard requests STALL.
+
+GET_DESCRIPTOR is clamped to wLength; the packet engine includes short/ZLP
+termination. SET_ADDRESS and SET_CONFIGURATION are deferred until the MUSB status
+handshake finishes (DATAEND and TXPKTRDY clear), not applied on receipt of SETUP.
+GET_CONFIGURATION and device/interface/EP0 GET_STATUS report actual local state.
+RESET/disconnect clears address/configuration and aborts pending transfers;
+SETUPEND/SENTSTALL abort pending changes. Status-only requests use
+SVDRXPKTRDY|DATAEND, **not** an incorrectly fabricated TXPKTRDY ZLP. On timeout,
+role rejection, or normal exit it clears SOFTCONN, masks MUSB IRQ enables, zeros
+FADDR/local configuration, flushes EP0, clears pending interrupt status and
+restores INDEX. It never leaves a configured state for Windows or invents host
+success. Existing read-only ReadyToBoot/EBS snapshots remain unchanged.
+
+Register offsets, byte/word widths, CSR0 commands, byte FIFO accesses and fixed
+64-byte EP0 follow the existing reference
+`/home/maozi/repo/win_dll-build/MtkMusbKd/{musb_kd.c,musb_regs.h,musb_descriptors.h}`.
+No EPn dynamic FIFO sizing/address programming is inferred or performed. The
+fixed EP0 window is INDEX=0, CSR0=0x12, COUNT0=0x18 (byte), FIFO0=0x20; no new
+uncertain endpoint register layout is introduced. The reference's EP0 handshake
+is used without its KD/EEM identity or bulk paths. Observed DEVCTL=0x98 satisfies
+the B-device/non-host guard; no SESSION or role override is guessed. POWER=0x21
+is preserved except SOFTCONN, retaining inherited HS enable. Actual cable,
+pull-up/host reset response, fixed FIFO behavior and DATAEND status completion on
+this silicon remain **hardware validation requirements**; host mocks cannot prove
+analog connectivity or guarantee successful physical enumeration.
+
+`python3 Platforms/KeenPlus/U3Pkg/Tests/test_usb_enum.py` compiles the production
+source with strict MMIO mocks and UBSan: real descriptors, short replies,
+multi-packet/ZLP engine, deferred address/configuration, status, STALL, aborted
+SETUP, RESET/disconnect, no-host timeout (up/down/stuck counters), role rejection
+and exit cleanup. Run it alongside `test_usb_safe.py` and
+`test_usb_dbg2_host.py`. No complete UEFI build is asserted by these host tests.
+
 ## Corrected original-hardware evidence
 
 The extracted original kernel configuration has `CONFIG_MACH_MT6765=y`, `CONFIG_USB_MTK_HDRC=y`, `CONFIG_MTK_PLATFORM="mt6765"`, `CONFIG_REGULATOR_MT6357=y`, `CONFIG_PHY_MTK_TPHY=y`, and `CONFIG_MTK_MUSB_PHY` unset. The original FDT selects `mediatek,generic-tphy-v1`: COM is port `0x11cc0800 + 0`; shared frequency meter is SIF `0x11cc0000 + 0x100`; ref clock is fixed `clk26m`.
