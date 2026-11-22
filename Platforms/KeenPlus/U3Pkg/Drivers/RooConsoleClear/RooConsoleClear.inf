@@ -1,0 +1,23 @@
+[Defines]
+  INF_VERSION = 1.25
+  BASE_NAME = RooConsoleClear
+  FILE_GUID = 3f0d8e66-f58f-4c1b-89b9-4f8f8f1d6a4d
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 1.0
+  ENTRY_POINT = RooConsoleClearEntry
+[Sources]
+  RooConsoleClear.c
+[Packages]
+  MdePkg/MdePkg.dec
+  U3Pkg/U3.dec
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+  DebugLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+[Protocols]
+  gEfiGraphicsOutputProtocolGuid
+[Depex]
+  gEfiGraphicsOutputProtocolGuid

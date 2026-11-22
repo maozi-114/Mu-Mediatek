@@ -1,0 +1,29 @@
+[Defines]
+  INF_VERSION = 1.25
+  BASE_NAME = RooMsdcSd
+  FILE_GUID = 18a1090b-b52e-49be-a1a4-333cb8d57b2d
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT = RooMsdcSdEntry
+
+[Sources]
+  RooMsdcSd.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  U3Pkg/U3.dec
+
+[LibraryClasses]
+  IoLib
+  BaseMemoryLib
+  DebugLib
+  TimerLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gEfiBlockIoProtocolGuid
+  gEfiDevicePathProtocolGuid
+
+[Depex]
+  TRUE

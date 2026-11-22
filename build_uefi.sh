@@ -7,7 +7,7 @@ function _help(){
 	echo "Build Project Mu UEFI for Samsung Exynos Platforms."
 	echo
 	echo "Options:"
-	echo "	--device <Codename>, -d <Codename>:         Build a Device."
+	echo "	--device <Codename>, -d <Codename>:         Build a Device (including U3)."
 	echo "	--release <Build Mode>, -r <Build Mode>:    Release mode for building, 'RELEASE' is the default or use 'DEBUG' alternatively."
 	echo "	--tool-chain <Tool Chain>, -t <Tool Chain>: Define wich Tool Chain to use, 'CLANG38' is default."
 	echo "	--help, -h:                                 Shows this Help."
@@ -83,6 +83,17 @@ if [ -z ${TARGET_RAM_SIZE} ]; then
 	fi
 fi
 
+# U3 is offline-only: verify pinned, recursively initialized submodules before
+# touching output files. This does not provision the toolchain or build tools.
+if [ "${TARGET_DEVICE}" = U3 ]; then
+  U3_SUBMODULES=(Common/Mu Common/Mu_Tiano_Plus Common/Mu_OEM_Sample Features/DFCI Mu_Basecore Silicon/Arm/Mu_Tiano)
+  U3_STATUS=$(git submodule status --recursive -- "${U3_SUBMODULES[@]}") || _error "U3: unable to inspect Mu dependencies."
+  if [ -z "${U3_STATUS}" ] || printf "%s
+" "${U3_STATUS}" | grep -qE "^[-+U]"; then
+    _error "U3: pinned Mu dependencies are missing or mismatched; provision them offline before building."
+  fi
+fi
+
 # Delete Output Files if present
 rm -r Conf &> /dev/null
 rm ./BootShim/${_TARGET_ARCH_TYPE}/BootShim.bin &> /dev/null
@@ -90,10 +101,12 @@ rm ./BootShim/${_TARGET_ARCH_TYPE}/BootShim.elf &> /dev/null
 rm ./ImageResources/bootpayload.bin &> /dev/null
 rm Mu-${TARGET_DEVICE}.img &> /dev/null
 
-# Compile BootShim
-cd BootShim/${_TARGET_ARCH_TYPE}
-make UEFI_BASE=${TARGET_FD_BASE} UEFI_SIZE=${TARGET_FD_SIZE}||_error "\nFailed to Compile BootShim!\n"
-cd ../..
+# U3 packaging builds its own validated shim only when an original image is supplied.
+if [ "${TARGET_DEVICE}" != U3 ]; then
+  cd BootShim/${_TARGET_ARCH_TYPE}
+  make UEFI_BASE=${TARGET_FD_BASE} UEFI_SIZE=${TARGET_FD_SIZE}||_error "Failed to Compile BootShim!"
+  cd ../..
+fi
 
 if [ ${_TARGET_ARCH_TYPE} == ARM ]; then
 	# Apply Project Mu Patches
@@ -104,8 +117,10 @@ if [ ${_TARGET_ARCH_TYPE} == ARM ]; then
 fi
 
 # Start the Real Build of the UEFI
+if [ "${TARGET_DEVICE}" != U3 ]; then
 stuart_setup -c "Platforms/${TARGET_DEVICE_VENDOR}/${TARGET_DEVICE}Pkg/PlatformBuild.py" "TOOL_CHAIN_TAG=${TOOL_CHAIN_TAG}"||_error "\nFailed to Setup UEFI Env!\n"
 stuart_update -c "Platforms/${TARGET_DEVICE_VENDOR}/${TARGET_DEVICE}Pkg/PlatformBuild.py" "TOOL_CHAIN_TAG=${TOOL_CHAIN_TAG}"||_error "\nFailed to Update UEFI Env!\n"
+fi
 stuart_build -c "Platforms/${TARGET_DEVICE_VENDOR}/${TARGET_DEVICE}Pkg/PlatformBuild.py" "TOOL_CHAIN_TAG=${TOOL_CHAIN_TAG}" "TARGET=${_TARGET_BUILD_MODE}" "RAM_SIZE=${TARGET_RAM_SIZE}" "FD_BASE=${TARGET_FD_BASE}" "FD_SIZE=${TARGET_FD_SIZE}" "FD_BLOCKS=${TARGET_FD_BLOCKS}" "TARGET_ARCH=${_TARGET_ARCH_TYPE}"||_error "\nFailed to Compile UEFI!\n"
 
 # Execute Device Specific Boot Image Creation
@@ -122,8 +137,10 @@ if [[ ${STATUS} != "STABLE" ]]; then
 	fi
 fi
 
+if [ "${TARGET_DEVICE}" != U3 ]; then
 git fetch &> /dev/null
 UPDATE_CHECK=$(git status)
 if [[ ${UPDATE_CHECK} == *"git pull"* ]];
 then _warn "\nYou are using an old Version of Mu-Mediatek.\nThis Image may be unstable.\n"
+fi
 fi

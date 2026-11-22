@@ -1,0 +1,23 @@
+[Defines]
+  DEC_SPECIFICATION                   = 0x00010005
+  PACKAGE_NAME                        = U3
+  PACKAGE_GUID                        = e8e23574-60b2-4d63-8bce-f1ffad442104
+  PACKAGE_VERSION                     = 0.1
+
+[Includes.common]
+  Include                               # Root include for the package
+
+[Guids.common]
+  gU3TokenSpaceGuid                  = { 0xe8e23574, 0x60b2, 0x4d63, { 0x8b, 0xce, 0xf1, 0xff, 0xad, 0x44, 0x21, 0x04 } }
+
+[Protocols]
+  gMtkGpioProtocolGuid = { 0x17a0a3d7, 0xc0a5, 0x4635, { 0xbb, 0xd5, 0x07, 0x21, 0x87, 0xdf, 0xe2, 0xee } }
+
+[LibraryClasses]
+  MtkGpioImplLib|Include/Library/MtkGpioImplLib.h
+
+[PcdsFixedAtBuild]
+  gU3TokenSpaceGuid.PcdU3FrameBufferAddress|0x7efe0000|UINT32|0x1
+  gU3TokenSpaceGuid.PcdU3FrameBufferWidth|480|UINT32|0x2
+  gU3TokenSpaceGuid.PcdU3FrameBufferHeight|640|UINT32|0x3
+  gU3TokenSpaceGuid.PcdU3FrameBufferLayers|0|UINT32|0x4

@@ -1,0 +1,24 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = RooUsbDevice
+  FILE_GUID = 9a0a8e61-1b4e-4a4e-9f6e-9f1c8c1f2d10
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT = RooUsbDeviceEntry
+[Sources]
+  RooUsbDevice.c
+  U3UsbDbg2.c
+[Packages]
+  MdePkg/MdePkg.dec
+[LibraryClasses]
+  UefiDriverEntryPoint
+  BaseMemoryLib
+  UefiLib
+  UefiBootServicesTableLib
+  DebugLib
+  IoLib
+  TimerLib
+[Protocols]
+  gEfiAcpiTableProtocolGuid
+[Depex]
+  gEfiAcpiTableProtocolGuid

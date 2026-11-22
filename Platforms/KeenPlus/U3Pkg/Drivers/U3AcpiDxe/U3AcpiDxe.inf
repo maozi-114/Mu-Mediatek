@@ -1,0 +1,25 @@
+[Defines]
+  INF_VERSION = 1.25
+  BASE_NAME = U3AcpiDxe
+  FILE_GUID = 478b062e-33ac-4561-a30f-83d450c6e1a7
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 1.0
+  ENTRY_POINT = U3AcpiEntry
+[Sources]
+  U3AcpiDxe.c
+  U3DsdtAml.h
+[Packages]
+  MdePkg/MdePkg.dec
+[LibraryClasses]
+  BaseMemoryLib
+  DebugLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+[Protocols]
+  gEfiAcpiTableProtocolGuid
+[Guids]
+  gEfiAcpi20TableGuid
+[Depex]
+  gEfiAcpiTableProtocolGuid

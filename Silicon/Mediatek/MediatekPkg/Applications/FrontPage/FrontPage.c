@@ -1576,8 +1576,8 @@ UefiMain (
                   (VOID **)&mSettingAccess
                   );
   if (EFI_ERROR (Status)) {
-    ASSERT_EFI_ERROR (Status);
-    DEBUG ((DEBUG_ERROR, "%a Couldn't locate system setting access protocol\n", __FUNCTION__));
+    DEBUG ((DEBUG_ERROR, "%a Couldn't locate system setting access protocol: %r\n", __FUNCTION__, Status));
+    return Status;
   }
 
   Status = GetPlatformKeyStore (&mSecureBootKeys, &mSecureBootKeysCount);
