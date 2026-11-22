@@ -29,6 +29,7 @@
 
 EFI_STATUS EFIAPI U3UsbPublishDbg2 (VOID);
 STATIC UINT32 mUsbLastWacs;
+STATIC EFI_GUID mUsbReadyToBootGuid = { 0x7ce88fb3, 0x4bd7, 0x4679, { 0x87, 0xa8, 0xa8, 0xd8, 0xde, 0xe5, 0x0d, 0x2b } };
 STATIC EFI_EVENT mUsbReadyToBootEvent;
 STATIC EFI_EVENT mUsbExitBootServicesEvent;
 
@@ -62,10 +63,10 @@ STATIC VOID
 U3UsbInstallDiagnostics (VOID)
 {
   /* Registration is the only setup here; callbacks perform reads only. */
-  if (gBS->CreateEvent != NULL) {
-    (VOID)gBS->CreateEvent (EVT_SIGNAL_READY_TO_BOOT, TPL_CALLBACK,
-                            U3UsbReadyToBootDiagnostic, NULL,
-                            &mUsbReadyToBootEvent);
+  if (gBS->CreateEventEx != NULL) {
+    (VOID)gBS->CreateEventEx (EVT_NOTIFY_SIGNAL, TPL_CALLBACK,
+                              U3UsbReadyToBootDiagnostic, NULL,
+                              &mUsbReadyToBootGuid, &mUsbReadyToBootEvent);
     (VOID)gBS->CreateEvent (EVT_SIGNAL_EXIT_BOOT_SERVICES, TPL_CALLBACK,
                             U3UsbExitBootServicesDiagnostic, NULL,
                             &mUsbExitBootServicesEvent);

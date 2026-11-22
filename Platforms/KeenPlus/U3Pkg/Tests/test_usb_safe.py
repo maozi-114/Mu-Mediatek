@@ -14,7 +14,8 @@ typedef uint8_t UINT8; typedef uint32_t UINT32; typedef uint16_t UINT16; typedef
 #define CONST const
 #define TPL_NOTIFY 16
 #define TPL_CALLBACK 8
-#define EVT_SIGNAL_READY_TO_BOOT 0x200
+typedef struct { uint32_t a; uint16_t b,c; uint8_t d[8]; } EFI_GUID;
+#define EVT_NOTIFY_SIGNAL 0x200
 #define EVT_SIGNAL_EXIT_BOOT_SERVICES 0x201
 #define IN
 #define EFIAPI
@@ -30,7 +31,7 @@ typedef uint8_t UINT8; typedef uint32_t UINT32; typedef uint16_t UINT16; typedef
     (p/'Library/DebugLib.h').write_text('#define DEBUG_WARN 1\n#define DEBUG_ERROR 2\nvoid DebugCapture(unsigned, const char*, ...);\n#define DEBUG(x) DebugCapture x\n')
     (p/'Library/IoLib.h').write_text('#include <stdint.h>\nuint32_t MmioRead32(uint32_t); void MmioWrite32(uint32_t,uint32_t); uint8_t MmioRead8(uint32_t); uint16_t MmioRead16(uint32_t); void MmioWrite8(uint32_t,uint8_t); void MmioWrite16(uint32_t,uint16_t);\n')
     (p/'Library/TimerLib.h').write_text('void MicroSecondDelay(unsigned long);\n')
-    (p/'Library/UefiBootServicesTableLib.h').write_text('typedef struct { EFI_TPL (*RaiseTPL)(EFI_TPL); void (*RestoreTPL)(EFI_TPL); EFI_STATUS (*CreateEvent)(UINT32, EFI_TPL, void *, void *, void **); } MOCK_BS; extern MOCK_BS *gBS;\n')
+    (p/'Library/UefiBootServicesTableLib.h').write_text('typedef struct { EFI_TPL (*RaiseTPL)(EFI_TPL); void (*RestoreTPL)(EFI_TPL); EFI_STATUS (*CreateEvent)(UINT32, EFI_TPL, void *, void *, void **); EFI_STATUS (*CreateEventEx)(UINT32, EFI_TPL, void *, void *, EFI_GUID *, void **); } MOCK_BS; extern MOCK_BS *gBS;\n')
     harness = r"""
 #include <assert.h>
 #include <stdio.h>
@@ -41,8 +42,9 @@ void DebugCapture(unsigned level, const char *fmt, ...) {assert(level==DEBUG_ERR
 static unsigned io, published, ready, wacs, pending, bad_rail, bad_pll, gate_bad, phy_io, fm[5], tpl;
 static EFI_TPL Raise(EFI_TPL t) { assert(t==TPL_NOTIFY && !tpl); tpl=t; return 4; }
 static void Restore(EFI_TPL t) { assert(t==4 && tpl==TPL_NOTIFY); tpl=0; }
-static EFI_STATUS CreateEvent(unsigned type, EFI_TPL tplv, void *fn, void *ctx, void **ev) { assert((type==EVT_SIGNAL_READY_TO_BOOT || type==EVT_SIGNAL_EXIT_BOOT_SERVICES) && tplv==TPL_CALLBACK && fn!=0 && ctx==0 && ev!=0); *ev=(void *)fn; return EFI_SUCCESS; }
-static MOCK_BS bs={Raise,Restore,CreateEvent}; MOCK_BS *gBS=&bs;
+static EFI_STATUS CreateEvent(unsigned type, EFI_TPL tplv, void *fn, void *ctx, void **ev) { assert(type==EVT_SIGNAL_EXIT_BOOT_SERVICES && tplv==TPL_CALLBACK && fn!=0 && ctx==0 && ev!=0); *ev=(void *)fn; return EFI_SUCCESS; }
+static EFI_STATUS CreateEventEx(unsigned type, EFI_TPL tplv, void *fn, void *ctx, EFI_GUID *guid, void **ev) { assert(type==EVT_NOTIFY_SIGNAL && tplv==TPL_CALLBACK && fn && !ctx && guid && guid->a==0x7ce88fb3 && ev); *ev=fn; return EFI_SUCCESS; }
+static MOCK_BS bs={Raise,Restore,CreateEvent,CreateEventEx}; MOCK_BS *gBS=&bs;
 static unsigned cfg=1U<<23, infra=1U<<8, phy[64], controller_io, detach_bad;
 static uint16_t dma[8]; static uint32_t qmu[16], qgcsr=0x01ff01ff, qimr;
 static int dma_hold=-1, qmu_hold=-1, qenable_hold, qirq_hold;
