@@ -1,0 +1,26 @@
+cp -p -f /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/MsCorePkg/MuCryptoDxe/MuCryptoDxe/DEBUG/*.map /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/MsCorePkg/MuCryptoDxe/MuCryptoDxe/OUTPUT
+if [ -f /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/MsCorePkg/MuCryptoDxe/MuCryptoDxe/OUTPUT/MuCryptoDxe.map ]; then cp -p -f /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/MsCorePkg/MuCryptoDxe/MuCryptoDxe/OUTPUT/MuCryptoDxe.map /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Ffs/C9B8B0B7-9C85-46E8-B343-362FBD26E8F3MuCryptoDxe/C9B8B0B7-9C85-46E8-B343-362FBD26E8F3.map ;fi
+test -e /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/MsCorePkg/MuCryptoDxe/MuCryptoDxe/OUTPUT/MuCryptoDxe.efi && GenSec -s EFI_SECTION_PE32 -o /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Ffs/C9B8B0B7-9C85-46E8-B343-362FBD26E8F3MuCryptoDxe/C9B8B0B7-9C85-46E8-B343-362FBD26E8F3SEC2.1.pe32 /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/MsCorePkg/MuCryptoDxe/MuCryptoDxe/OUTPUT/MuCryptoDxe.efi
+GenFfs -t EFI_FV_FILETYPE_DRIVER -g C9B8B0B7-9C85-46E8-B343-362FBD26E8F3 -o /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Ffs/C9B8B0B7-9C85-46E8-B343-362FBD26E8F3MuCryptoDxe/C9B8B0B7-9C85-46E8-B343-362FBD26E8F3.ffs -oi /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Ffs/C9B8B0B7-9C85-46E8-B343-362FBD26E8F3MuCryptoDxe/C9B8B0B7-9C85-46E8-B343-362FBD26E8F3SEC1.1.dpx -oi /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Ffs/C9B8B0B7-9C85-46E8-B343-362FBD26E8F3MuCryptoDxe/C9B8B0B7-9C85-46E8-B343-362FBD26E8F3SEC2.1.pe32 -oi /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Ffs/C9B8B0B7-9C85-46E8-B343-362FBD26E8F3MuCryptoDxe/C9B8B0B7-9C85-46E8-B343-362FBD26E8F3SEC3.ui
+
+Fd File Name:U3_UEFI (/home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/U3_UEFI.fd)
+
+Generate Region at Offset 0x0
+   Region Size = 0x700000
+   Region Name = FV
+
+Generating FVMAIN_COMPACT FV
+
+Generating FVMAIN FV
+############################
+GUID cross reference file can be found at /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Guid.xref
+
+FV Space Information
+FVMAIN [99%Full] 9404416 (0x8f8000) total, 9400856 (0x8f7218) used, 3560 (0xde8) free
+FVMAIN_COMPACT [18%Full] 7340032 (0x700000) total, 1341552 (0x147870) used, 5998480 (0x5b8790) free
+
+- Done -
+Build end time: 13:49:16, Nov.22 2026
+Build total time: 00:03:01
+
+BUILD_EXIT=0

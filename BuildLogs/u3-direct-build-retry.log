@@ -1,0 +1,48 @@
+Build environment: Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39
+Build start time: 11:23:50, Nov.08 2026
+
+WORKSPACE        = /home/maozi/Mu-Mediatek
+PACKAGES_PATH    = /home/maozi/Mu-Mediatek/Platforms/KeenPlus:/home/maozi/Mu-Mediatek/Common/Mu:/home/maozi/Mu-Mediatek/Common/Mu_Tiano_Plus:/home/maozi/Mu-Mediatek/Common/Mu_OEM_Sample:/home/maozi/Mu-Mediatek/Features/DFCI:/home/maozi/Mu-Mediatek/Mu_Basecore:/home/maozi/Mu-Mediatek/Silicon/Arm/Mu_Tiano:/home/maozi/Mu-Mediatek/Silicon/Mediatek
+EDK_TOOLS_PATH   = /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools
+CONF_PATH        = /home/maozi/Mu-Mediatek/Conf
+
+
+Processing meta-data .
+Architecture(s)  = AARCH64
+Build target     = RELEASE
+Toolchain        = GCC5
+
+Active Platform          = /home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc
+build...
+/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc(...): warning: /home/maozi/Mu-Mediatek/Silicon/Arm/Mu_Tiano/ArmPkg/Library/ArmSmcPsciResetSystemLib/ArmSmcPsciResetSystemLib.inf does not support LIBRARY_CLASS ResetSystemLib
+build...
+/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc(...): warning: /home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/BaseSynchronizationLib/BaseSynchronizationLib.inf does not support LIBRARY_CLASS BaseSynchronizationLib
+build...
+/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc(...): warning: /home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/UefiDevicePathLib/UefiDevicePathLib.inf does not support LIBRARY_CLASS UefiDevicePathLib
+build...
+/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc(...): warning: /home/maozi/Mu-Mediatek/Mu_Basecore/MdeModulePkg/Library/LzmaCustomDecompressLib/LzmaCustomDecompressLib.inf does not support LIBRARY_CLASS LzmaDecompressLib
+build...
+/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc(...): warning: /home/maozi/Mu-Mediatek/Common/Mu_Tiano_Plus/EmbeddedPkg/Library/PrePiMemoryAllocationLib/PrePiMemoryAllocationLib.inf does not support LIBRARY_CLASS PrePiMemoryAllocationLib
+build...
+/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc(...): warning: /home/maozi/Mu-Mediatek/Common/Mu_Tiano_Plus/EmbeddedPkg/Library/PrePiMemoryAllocationLib/PrePiMemoryAllocationLib.inf does not support LIBRARY_CLASS PrePiMemoryAllocationLib
+build...
+/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc(...): warning: /home/maozi/Mu-Mediatek/Common/Mu/MsWheaPkg/Library/GenericSectionParserLib/GenericSectionParserLib.inf does not support LIBRARY_CLASS GenericSectionParserLib
+...
+
+build.py...
+/home/maozi/Mu-Mediatek/Mu_Basecore/CryptoPkg/Library/OpensslLib/OpensslLib.inf(31): error 000E: File/directory not found in workspace
+	openssl/e_os.h is not found in packages path:
+	/home/maozi/Mu-Mediatek/Platforms/KeenPlus
+	/home/maozi/Mu-Mediatek/Common/Mu
+	/home/maozi/Mu-Mediatek/Common/Mu_Tiano_Plus
+	/home/maozi/Mu-Mediatek/Common/Mu_OEM_Sample
+	/home/maozi/Mu-Mediatek/Features/DFCI
+	/home/maozi/Mu-Mediatek/Mu_Basecore
+	/home/maozi/Mu-Mediatek/Silicon/Arm/Mu_Tiano
+	/home/maozi/Mu-Mediatek/Silicon/Mediatek
+ 
+
+- Failed -
+Build end time: 11:23:53, Nov.08 2026
+Build total time: 00:00:03
+

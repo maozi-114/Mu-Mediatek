@@ -1,0 +1,5 @@
+COMMAND: git init Silicon/Arm/Mu_Tiano && timeout 50 git -C Silicon/Arm/Mu_Tiano fetch --depth=1 https://github.com/microsoft/mu_silicon_arm_tiano.git 58e7430fe04f62c192d414a53edddf1c0fc0e084
+From https://github.com/microsoft/mu_silicon_arm_tiano
+ * branch            58e7430fe04f62c192d414a53edddf1c0fc0e084 -> FETCH_HEAD
+HEAD is now at 58e7430 ArmPkg/Drivers/CpuDxe: Cast table entry (#178)
+EXIT=

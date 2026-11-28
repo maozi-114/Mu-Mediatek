@@ -1,0 +1,61 @@
+/home/maozi/edk2-mtk/.venv/lib/python3.12/site-packages/edk2toolext/edk2_invocable.py:30: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+INFO - Log Started: Sunday, November 08, 2026 12:59PM
+SECTION - Init Self Describing Environment
+DEBUG - --- self_describing_environment.__init__()
+DEBUG - Skipped directories specified = ()
+DEBUG - Popen(['git', 'version'], cwd=/home/maozi/Mu-Mediatek, stdin=None, shell=False, universal_newlines=False)
+DEBUG - Popen(['git', 'worktree', 'list', '--porcelain'], cwd=/home/maozi/Mu-Mediatek, stdin=None, shell=False, universal_newlines=False)
+DEBUG - Popen(['git', 'cat-file', '--batch-check'], cwd=/home/maozi/Mu-Mediatek, stdin=<valid stream>, shell=False, universal_newlines=False)
+DEBUG - Popen(['git', 'diff', '--cached', '--abbrev=40', '--full-index', '--raw'], cwd=/home/maozi/Mu-Mediatek, stdin=None, shell=False, universal_newlines=False)
+DEBUG - Popen(['git', 'diff', '--abbrev=40', '--full-index', '--raw'], cwd=/home/maozi/Mu-Mediatek, stdin=None, shell=False, universal_newlines=False)
+DEBUG - Popen(['git', 'cat-file', '--batch'], cwd=/home/maozi/Mu-Mediatek, stdin=<valid stream>, shell=False, universal_newlines=False)
+DEBUG - --- self_describing_environment.load_workspace()
+DEBUG - Loading workspace: /home/maozi/Mu-Mediatek
+DEBUG -   Including scopes: U3, gcc_aarch64_linux, edk2-build, global-nix, global
+DEBUG - --- self_describing_environment._gather_env_files()
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/edk2_core_path_env.json to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/basetools_path_env.yaml to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/basetools_calling_path_env.yaml to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/Source/Python/basetool_tiano_python_path_env.yaml to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/BinWrappers/PosixLike/posix_path_env.yaml to the environment with scope global-nix
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/Scripts/basetools_scripts_bin_path_env.json to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/CryptoPkg/Driver/Bin/BaseCryptoDriver_ext_dep.json to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/Bin/nasm_ext_dep.yaml to the environment with scope edk2-build
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/Bin/basetoolsbin_ext_dep.yaml to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/.pytool/Plugin/RustPackageHelper/RustPackageHelper_plug_in.yaml to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/.pytool/Plugin/ImageValidation/ImageValidation_plug_in.yaml to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/.pytool/Plugin/DebugMacroCheck/BuildPlugin/DebugMacroCheck_plug_in.yaml to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/Plugin/LinuxGcc5ToolChain/LinuxGcc5ToolChain_plug_in.yaml to the environment with scope global-nix
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/Plugin/FdSizeReport/FdSizeReportGenerator_plug_in.json to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/Plugin/FlattenPdbs/FlattenPdbs_plug_in.json to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/Plugin/BuildToolsReport/BuildToolsReportGenerator_plug_in.yaml to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/Plugin/OverrideValidation/OverrideValidation_plug_in.json to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/Plugin/WindowsCapsuleSupportHelper/WindowsCapsuleSupportHelper_plug_in.json to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/Plugin/ClangPdbToolChain/ClangPdbToolChain_plug_in.yaml to the environment with scope global
+DEBUG - Adding descriptor /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools/Plugin/Edk2ToolHelper/Edk2ToolHelper_plug_in.json to the environment with scope global
+DEBUG - --- self_describing_environment.update_simple_paths()
+DEBUG - --- self_describing_environment.update_extdep_paths()
+DEBUG - Verify 'Mu-Basetools' returning 'False'.
+DEBUG - Verify 'mu_nasm' returning 'False'.
+DEBUG - --- self_describing_environment.report_extdep_version()
+DEBUG - Verify 'Mu-Basetools' returning 'False'.
+DEBUG - Setting up version aggregator
+DEBUG - Verify 'mu_nasm' returning 'False'.
+DEBUG - Verify 'Mu-Basetools' returning 'False'.
+DEBUG - Verify 'Mu-Basetools' returning 'False'.
+ERROR - Dependency 'Mu-Basetools' is not met!
+DEBUG - Verify 'mu_nasm' returning 'False'.
+DEBUG - Verify 'mu_nasm' returning 'False'.
+ERROR - Dependency 'mu_nasm' is not met!
+DEBUG - Verify 'edk2-basecrypto-driver-bin' returning 'False'.
+ERROR - Dependency 'edk2-basecrypto-driver-bin' is not met!
+Traceback (most recent call last):
+  File "/home/maozi/edk2-mtk/.venv/bin/stuart_build", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/maozi/edk2-mtk/.venv/lib/python3.12/site-packages/edk2toolext/invocables/edk2_platform_build.py", line 183, in main
+    Edk2PlatformBuild().Invoke()
+  File "/home/maozi/edk2-mtk/.venv/lib/python3.12/site-packages/edk2toolext/base_abstract_invocable.py", line 214, in Invoke
+    raise RuntimeError("External Dependencies in the environment are out of date. "
+RuntimeError: External Dependencies in the environment are out of date. Consider running stuart_update to possibly resolve this issue.

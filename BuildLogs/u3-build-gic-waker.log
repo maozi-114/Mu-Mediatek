@@ -1,0 +1,26 @@
+"GenFw" -e UEFI_APPLICATION -o /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/ShellPkg/Application/Shell/Shell/OUTPUT/Shell.efi /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/ShellPkg/Application/Shell/Shell/DEBUG/Shell.dll
+cp -p -f /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/ShellPkg/Application/Shell/Shell/OUTPUT/Shell.efi /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/ShellPkg/Application/Shell/Shell/DEBUG
+cp -p -f /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/ShellPkg/Application/Shell/Shell/OUTPUT/Shell.efi /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/Shell.efi
+cp -p -f /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/ShellPkg/Application/Shell/Shell/DEBUG/*.map /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/ShellPkg/Application/Shell/Shell/OUTPUT
+
+Fd File Name:U3_UEFI (/home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/U3_UEFI.fd)
+
+Generate Region at Offset 0x0
+   Region Size = 0x700000
+   Region Name = FV
+
+Generating FVMAIN_COMPACT FV
+
+Generating FVMAIN FV
+#############################
+GUID cross reference file can be found at /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Guid.xref
+
+FV Space Information
+FVMAIN [99%Full] 9404416 (0x8f8000) total, 9400856 (0x8f7218) used, 3560 (0xde8) free
+FVMAIN_COMPACT [18%Full] 7340032 (0x700000) total, 1339600 (0x1470d0) used, 6000432 (0x5b8f30) free
+
+- Done -
+Build end time: 15:43:22, Nov.15 2026
+Build total time: 00:02:15
+
+BUILD_EXIT=0

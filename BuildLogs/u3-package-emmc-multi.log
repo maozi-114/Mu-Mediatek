@@ -1,0 +1,53 @@
+make: Entering directory '/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/BootShim'
+rm -f BootShim.elf BootShim.bin
+make: Leaving directory '/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/BootShim'
+make: Entering directory '/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/BootShim'
+aarch64-linux-gnu-gcc -c BootShim.S -o BootShim.elf -DUEFI_BASE=0x50000000 -DUEFI_SIZE=0x00700000
+aarch64-linux-gnu-objcopy -O binary BootShim.elf BootShim.bin
+make: Leaving directory '/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/BootShim'
+Parsing boot image: [/mnt/c/Users/Administrator/Desktop/maozi/tmp/u3/.u3-boot-vcloa1l5/original.img]
+HEADER_VER      [2]
+KERNEL_SZ       [11019642]
+RAMDISK_SZ      [11496550]
+SECOND_SZ       [0]
+RECOV_DTBO_SZ   [0]
+DTB_SZ          [102089]
+OS_VERSION      [12.0.0]
+OS_PATCH_LEVEL  [2023-03]
+PAGESIZE        [2048]
+NAME            []
+CMDLINE         [bootopt=64S3,32N2,64N2 buildvariant=user]
+CHECKSUM        [bfcef1115e27ea20db904455f47dbbcc31a98afc000000000000000000000000]
+KERNEL_FMT      [gzip]
+RAMDISK_FMT     [gzip]
+VBMETA
+Parsing boot image: [/mnt/c/Users/Administrator/Desktop/maozi/tmp/u3/.u3-boot-vcloa1l5/original.img]
+HEADER_VER      [2]
+KERNEL_SZ       [11019642]
+RAMDISK_SZ      [11496550]
+SECOND_SZ       [0]
+RECOV_DTBO_SZ   [0]
+DTB_SZ          [102089]
+OS_VERSION      [12.0.0]
+OS_PATCH_LEVEL  [2023-03]
+PAGESIZE        [2048]
+NAME            []
+CMDLINE         [bootopt=64S3,32N2,64N2 buildvariant=user]
+CHECKSUM        [bfcef1115e27ea20db904455f47dbbcc31a98afc000000000000000000000000]
+KERNEL_FMT      [gzip]
+RAMDISK_FMT     [gzip]
+VBMETA
+Repack to boot image: [/mnt/c/Users/Administrator/Desktop/maozi/tmp/u3/.u3-boot-vcloa1l5/candidate.img]
+HEADER_VER      [2]
+KERNEL_SZ       [1324714]
+RAMDISK_SZ      [11427120]
+SECOND_SZ       [0]
+RECOV_DTBO_SZ   [0]
+DTB_SZ          [102089]
+OS_VERSION      [12.0.0]
+OS_PATCH_LEVEL  [2023-03]
+PAGESIZE        [2048]
+NAME            []
+CMDLINE         [bootopt=64S3,32N2,64N2 buildvariant=user]
+CHECKSUM        [969e7ad8442f295b9a4745309cee5e07eb11821d000000000000000000000000]
+Wrote /mnt/c/Users/Administrator/Desktop/maozi/tmp/u3/boot_mu_u3_debug_emmc_multi_921600.img

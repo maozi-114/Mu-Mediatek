@@ -1,0 +1,10 @@
+Submodule 'CryptoPkg/Library/OpensslLib/openssl' (https://github.com/openssl/openssl) registered for path 'CryptoPkg/Library/OpensslLib/openssl'
+Cloning into '/home/maozi/Mu-Mediatek/Mu_Basecore/CryptoPkg/Library/OpensslLib/openssl'...
+fatal: unable to access 'https://github.com/openssl/openssl/': Failed to connect to 127.0.0.1 port 12334 after 131143 ms: Couldn't connect to server
+fatal: clone of 'https://github.com/openssl/openssl' into submodule path '/home/maozi/Mu-Mediatek/Mu_Basecore/CryptoPkg/Library/OpensslLib/openssl' failed
+Failed to clone 'CryptoPkg/Library/OpensslLib/openssl'. Retry scheduled
+Cloning into '/home/maozi/Mu-Mediatek/Mu_Basecore/CryptoPkg/Library/OpensslLib/openssl'...
+From https://github.com/openssl/openssl
+ * branch              830bf8e1e4749ad65c51b6a1d0d769ae689404ba -> FETCH_HEAD
+Submodule path 'CryptoPkg/Library/OpensslLib/openssl': checked out '830bf8e1e4749ad65c51b6a1d0d769ae689404ba'
+Submodule path 'CryptoPkg/Library/OpensslLib/openssl': checked out '830bf8e1e4749ad65c51b6a1d0d769ae689404ba'

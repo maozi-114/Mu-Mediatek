@@ -15,4 +15,8 @@ APRIORI DXE {
     INF EmbeddedPkg/MetronomeDxe/MetronomeDxe.inf
     INF ArmPkg/Drivers/TimerDxe/TimerDxe.inf
     INF ArmPkg/Drivers/ArmPsciMpServicesDxe/ArmPsciMpServicesDxe.inf
+    # Publish ACPI Table protocol before the USB KDNET readiness producer.
+    # PCD, CPU, interrupt and timer services above are already initialized.
+    INF MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe.inf
+    INF U3Pkg/Drivers/RooUsbDevice/RooUsbDevice.inf
 }

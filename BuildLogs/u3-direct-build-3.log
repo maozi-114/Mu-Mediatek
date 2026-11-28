@@ -1,0 +1,71 @@
+Build environment: Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39
+Build start time: 11:26:45, Nov.08 2026
+
+WORKSPACE        = /home/maozi/Mu-Mediatek
+PACKAGES_PATH    = /home/maozi/Mu-Mediatek/Platforms/KeenPlus:/home/maozi/Mu-Mediatek/Common/Mu:/home/maozi/Mu-Mediatek/Common/Mu_Tiano_Plus:/home/maozi/Mu-Mediatek/Common/Mu_OEM_Sample:/home/maozi/Mu-Mediatek/Features/DFCI:/home/maozi/Mu-Mediatek/Mu_Basecore:/home/maozi/Mu-Mediatek/Silicon/Arm/Mu_Tiano:/home/maozi/Mu-Mediatek/Silicon/Mediatek
+EDK_TOOLS_PATH   = /home/maozi/Mu-Mediatek/Mu_Basecore/BaseTools
+CONF_PATH        = /home/maozi/Mu-Mediatek/Conf
+
+
+Architecture(s)  = AARCH64
+
+Processing meta-data .Build target     = RELEASE
+Toolchain        = GCC5
+
+Active Platform          = /home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc
+build...
+/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc(...): warning: /home/maozi/Mu-Mediatek/Silicon/Arm/Mu_Tiano/ArmPkg/Library/ArmSmcPsciResetSystemLib/ArmSmcPsciResetSystemLib.inf does not support LIBRARY_CLASS ResetSystemLib
+build...
+/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc(...): warning: /home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/BaseSynchronizationLib/BaseSynchronizationLib.inf does not support LIBRARY_CLASS BaseSynchronizationLib
+build...
+/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc(...): warning: /home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/UefiDevicePathLib/UefiDevicePathLib.inf does not support LIBRARY_CLASS UefiDevicePathLib
+build...
+/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc(...): warning: /home/maozi/Mu-Mediatek/Mu_Basecore/MdeModulePkg/Library/LzmaCustomDecompressLib/LzmaCustomDecompressLib.inf does not support LIBRARY_CLASS LzmaDecompressLib
+build...
+/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc(...): warning: /home/maozi/Mu-Mediatek/Common/Mu_Tiano_Plus/EmbeddedPkg/Library/PrePiMemoryAllocationLib/PrePiMemoryAllocationLib.inf does not support LIBRARY_CLASS PrePiMemoryAllocationLib
+build...
+/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc(...): warning: /home/maozi/Mu-Mediatek/Common/Mu_Tiano_Plus/EmbeddedPkg/Library/PrePiMemoryAllocationLib/PrePiMemoryAllocationLib.inf does not support LIBRARY_CLASS PrePiMemoryAllocationLib
+build...
+/home/maozi/Mu-Mediatek/Platforms/KeenPlus/U3Pkg/U3.dsc(...): warning: /home/maozi/Mu-Mediatek/Common/Mu/MsWheaPkg/Library/GenericSectionParserLib/GenericSectionParserLib.inf does not support LIBRARY_CLASS GenericSectionParserLib
+........ done!
+Building ... /home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/BaseStackCheckLib/BaseStackCheckLib.inf [AARCH64]
+Building ... /home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/CompilerIntrinsicsLib/ArmCompilerIntrinsicsLib.inf [AARCH64]
+"gcc" -MMD -MF /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/BaseStackCheckLib/BaseStackCheckLib/OUTPUT/BaseStackCheckGcc.obj.deps  -g -Os -fshort-wchar -fno-builtin -fno-strict-aliasing -Wall -Werror -Wno-array-bounds -include AutoGen.h -fno-common -ffunction-sections -fdata-sections -DSTRING_ARRAY_NAME=BaseStackCheckLibStrings -g -Os -fshort-wchar -fno-builtin -fno-strict-aliasing -Wall -Werror -Wno-array-bounds -include AutoGen.h -fno-common -mlittle-endian -fno-short-enums -fverbose-asm -funsigned-char -ffunction-sections -fdata-sections -Wno-address -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-pic -fno-pie -ffixed-x18 -mcmodel=small -flto -Wno-unused-but-set-variable -Wno-unused-const-variable -march=armv8.2-a+crypto+rcpc -mstrict-align -mgeneral-regs-only -c -o /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/BaseStackCheckLib/BaseStackCheckLib/OUTPUT/./BaseStackCheckGcc.obj -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/BaseStackCheckLib -I/home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/BaseStackCheckLib/BaseStackCheckLib/DEBUG -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Include -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Test/UnitTest/Include -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Test/Mock/Include -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Include/AArch64 /home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/BaseStackCheckLib/BaseStackCheckGcc.c
+Trim --asm-file -o /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/CompilerIntrinsicsLib/ArmCompilerIntrinsicsLib/OUTPUT/AArch64/Atomics.i -i /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/CompilerIntrinsicsLib/ArmCompilerIntrinsicsLib/OUTPUT/inc.lst /home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/CompilerIntrinsicsLib/AArch64/Atomics.S
+Building ... /home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/UefiDriverEntryPoint/UefiDriverEntryPoint.inf [AARCH64]
+"gcc" -MMD -MF /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/UefiDriverEntryPoint/UefiDriverEntryPoint/OUTPUT/DriverEntryPoint.obj.deps  -g -Os -fshort-wchar -fno-builtin -fno-strict-aliasing -Wall -Werror -Wno-array-bounds -include AutoGen.h -fno-common -ffunction-sections -fdata-sections -DSTRING_ARRAY_NAME=UefiDriverEntryPointStrings -g -Os -fshort-wchar -fno-builtin -fno-strict-aliasing -Wall -Werror -Wno-array-bounds -include AutoGen.h -fno-common -mlittle-endian -fno-short-enums -fverbose-asm -funsigned-char -ffunction-sections -fdata-sections -Wno-address -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-pic -fno-pie -ffixed-x18 -mcmodel=small -flto -Wno-unused-but-set-variable -Wno-unused-const-variable -march=armv8.2-a+crypto+rcpc -c -o /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/UefiDriverEntryPoint/UefiDriverEntryPoint/OUTPUT/./DriverEntryPoint.obj -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/UefiDriverEntryPoint -I/home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/UefiDriverEntryPoint/UefiDriverEntryPoint/DEBUG -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Include -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Test/UnitTest/Include -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Test/Mock/Include -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Include/AArch64 /home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/UefiDriverEntryPoint/DriverEntryPoint.c
+gcc: error: unrecognized command-line option ‘-mlittle-endian’
+Building ... /home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/UefiLib/UefiLib.inf [AARCH64]
+gcc: error: unrecognized command-line option ‘-mstrict-align’; did you mean ‘-Wstrict-aliasing’?
+make: *** [GNUmakefile:309: /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/BaseStackCheckLib/BaseStackCheckLib/OUTPUT/BaseStackCheckGcc.obj] Error 1
+"gcc" -MMD -MF /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/UefiLib/UefiLib/OUTPUT/Acpi.obj.deps  -g -Os -fshort-wchar -fno-builtin -fno-strict-aliasing -Wall -Werror -Wno-array-bounds -include AutoGen.h -fno-common -ffunction-sections -fdata-sections -DSTRING_ARRAY_NAME=UefiLibStrings -g -Os -fshort-wchar -fno-builtin -fno-strict-aliasing -Wall -Werror -Wno-array-bounds -include AutoGen.h -fno-common -mlittle-endian -fno-short-enums -fverbose-asm -funsigned-char -ffunction-sections -fdata-sections -Wno-address -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-pic -fno-pie -ffixed-x18 -mcmodel=small -flto -Wno-unused-but-set-variable -Wno-unused-const-variable -march=armv8.2-a+crypto+rcpc -c -o /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/UefiLib/UefiLib/OUTPUT/./Acpi.obj -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/UefiLib -I/home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/UefiLib/UefiLib/DEBUG -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Include -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Test/UnitTest/Include -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Test/Mock/Include -I/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Include/AArch64 /home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/UefiLib/Acpi.c
+
+
+build.py...
+ : error 7000: Failed to execute command
+	m a k e   t b u i l d [/home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/BaseStackCheckLib/BaseStackCheckLib]
+
+
+build.py...
+ : error 7000: Failed to execute command
+	m a k e   t b u i l d [/home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/UefiDriverEntryPoint/UefiDriverEntryPoint]
+
+
+build.py...
+ : error 7000: Failed to execute command
+	m a k e   t b u i l d [/home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/UefiLib/UefiLib]
+
+
+build.py...
+ : error 7000: Failed to execute command
+	m a k e   t b u i l d [/home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/RELEASE_GCC5/AARCH64/MdePkg/Library/CompilerIntrinsicsLib/ArmCompilerIntrinsicsLib]
+
+
+build.py...
+ : error F002: Failed to build module
+	/home/maozi/Mu-Mediatek/Mu_Basecore/MdePkg/Library/BaseStackCheckLib/BaseStackCheckLib.inf [AARCH64, GCC5, RELEASE]
+
+- Failed -
+Build end time: 11:26:54, Nov.08 2026
+Build total time: 00:00:09
+

@@ -1,0 +1,6 @@
+2026-11-08T11:15:35+08:00
+command: git init Mu_Basecore; git -C Mu_Basecore fetch --depth=1 https://github.com/microsoft/mu_basecore.git c064e7290a1c1c8b451ad1a14af600a65309e2ee
+From https://github.com/microsoft/mu_basecore
+ * branch            c064e7290a1c1c8b451ad1a14af600a65309e2ee -> FETCH_HEAD
+FETCH_EXIT=
+2026-11-08T11:15:42+08:00

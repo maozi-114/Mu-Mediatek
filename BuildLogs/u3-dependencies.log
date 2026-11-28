@@ -1,0 +1,32 @@
+FETCH: Common/Mu https://github.com/microsoft/mu_plus.git 14c187b8ac4858d154612cd67a96820f78fe5584
+From https://github.com/microsoft/mu_plus
+ * branch            14c187b8ac4858d154612cd67a96820f78fe5584 -> FETCH_HEAD
+HEAD is now at 14c187b Add SetProtocol command to force devices to Report Mode (#361)
+102M	Mu_Basecore
+25M	Common/Mu
+4.0K	Common/Mu_OEM_Sample
+4.0K	Common/Mu_Tiano_Plus
+4.0K	Features/DFCI
+4.0K	Silicon/Arm/Mu_Tiano
+FETCH: Common/Mu_OEM_Sample https://github.com/microsoft/mu_oem_sample.git c4eed2346441d8bd8fe8e9dc265df072d5b27872
+From https://github.com/microsoft/mu_oem_sample
+ * branch            c4eed2346441d8bd8fe8e9dc265df072d5b27872 -> FETCH_HEAD
+HEAD is now at c4eed23 pip: update edk2-pytool-extensions requirement from ~=0.26.0 to ~=0.26.2 (#157)
+102M	Mu_Basecore
+25M	Common/Mu
+2.1M	Common/Mu_OEM_Sample
+4.0K	Common/Mu_Tiano_Plus
+4.0K	Features/DFCI
+4.0K	Silicon/Arm/Mu_Tiano
+FETCH: Common/Mu_Tiano_Plus https://github.com/microsoft/mu_tiano_plus.git aaba050f79175396cbb3b7ec676c246a10481384
+From https://github.com/microsoft/mu_tiano_plus
+ * branch            aaba050f79175396cbb3b7ec676c246a10481384 -> FETCH_HEAD
+HEAD is now at aaba050 pip: bump edk2-pytool-extensions from 0.26.0 to 0.26.2 (#201)
+102M	Mu_Basecore
+25M	Common/Mu
+2.1M	Common/Mu_OEM_Sample
+11M	Common/Mu_Tiano_Plus
+4.0K	Features/DFCI
+4.0K	Silicon/Arm/Mu_Tiano
+FETCH: Features/DFCI https://github.com/microsoft/mu_feature_dfci.git a99f21c3747e40d100f874916b9011d71710f9ef
+FETCH FAILED exit=124 (timeout 120s), command: timeout 120s git -C Features/DFCI -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=20 fetch --depth=1 https://github.com/microsoft/mu_feature_dfci.git a99f21c3747e40d100f874916b9011d71710f9ef

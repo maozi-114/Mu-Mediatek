@@ -1,0 +1,26 @@
+cp -p -f /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/MdeModulePkg/Universal/BdsDxe/BdsDxe/DEBUG/*.map /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/MdeModulePkg/Universal/BdsDxe/BdsDxe/OUTPUT
+if [ -f /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/MdeModulePkg/Universal/BdsDxe/BdsDxe/OUTPUT/BdsDxe.map ]; then cp -p -f /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/MdeModulePkg/Universal/BdsDxe/BdsDxe/OUTPUT/BdsDxe.map /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Ffs/6D33944A-EC75-4855-A54D-809C75241F6CBdsDxe/6D33944A-EC75-4855-A54D-809C75241F6C.map ;fi
+test -e /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/MdeModulePkg/Universal/BdsDxe/BdsDxe/OUTPUT/BdsDxe.efi && GenSec -s EFI_SECTION_PE32 -o /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Ffs/6D33944A-EC75-4855-A54D-809C75241F6CBdsDxe/6D33944A-EC75-4855-A54D-809C75241F6CSEC2.1.pe32 /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/AARCH64/MdeModulePkg/Universal/BdsDxe/BdsDxe/OUTPUT/BdsDxe.efi
+GenFfs -t EFI_FV_FILETYPE_DRIVER -g 6D33944A-EC75-4855-A54D-809C75241F6C -o /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Ffs/6D33944A-EC75-4855-A54D-809C75241F6CBdsDxe/6D33944A-EC75-4855-A54D-809C75241F6C.ffs -oi /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Ffs/6D33944A-EC75-4855-A54D-809C75241F6CBdsDxe/6D33944A-EC75-4855-A54D-809C75241F6CSEC1.1.dpx -oi /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Ffs/6D33944A-EC75-4855-A54D-809C75241F6CBdsDxe/6D33944A-EC75-4855-A54D-809C75241F6CSEC2.1.pe32 -oi /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Ffs/6D33944A-EC75-4855-A54D-809C75241F6CBdsDxe/6D33944A-EC75-4855-A54D-809C75241F6CSEC3.ui
+
+Fd File Name:U3_UEFI (/home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/U3_UEFI.fd)
+
+Generate Region at Offset 0x0
+   Region Size = 0x700000
+   Region Name = FV
+
+Generating FVMAIN_COMPACT FV
+
+Generating FVMAIN FV
+############################
+GUID cross reference file can be found at /home/maozi/Mu-Mediatek/Build/U3Pkg-AARCH64/DEBUG_GCC5/FV/Guid.xref
+
+FV Space Information
+FVMAIN [99%Full] 9400320 (0x8f7000) total, 9396760 (0x8f6218) used, 3560 (0xde8) free
+FVMAIN_COMPACT [18%Full] 7340032 (0x700000) total, 1340552 (0x147488) used, 5999480 (0x5b8b78) free
+
+- Done -
+Build end time: 19:37:02, Nov.21 2026
+Build total time: 00:00:25
+
+BUILD_EXIT=0
