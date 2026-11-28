@@ -509,10 +509,14 @@ U3AddGraphicsOutputs (CONST CHAR8 *Phase)
 }
 
 VOID U3InstallHandoffProbe (VOID);
+VOID U3InstallKdConsoleMirror (VOID);
+VOID U3InstallKdProbeHook (VOID);
 
 VOID EFIAPI PlatformBootManagerBeforeConsole(VOID)
 {
   U3InstallHandoffProbe ();
+  U3InstallKdConsoleMirror ();
+  U3InstallKdProbeHook ();
   //
   // Signal EndOfDxe PI Event
   //

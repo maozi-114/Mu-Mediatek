@@ -19,11 +19,6 @@
   DebugLib
   IoLib
   TimerLib
-[BuildOptions]
-  # Keep this a MAKE macro (no INF DEFINE which would shadow build -D).
-  # Missing macro expands to 0; explicit 1 expands to 01, numerically true.
-  GCC:*_*_*_CC_FLAGS = -DU3_USB_ENUM_SELF_TEST=0$(U3_USB_ENUM_SELF_TEST)
-  CLANGPDB:*_*_*_CC_FLAGS = -DU3_USB_ENUM_SELF_TEST=0$(U3_USB_ENUM_SELF_TEST)
 [Protocols]
   gEfiAcpiTableProtocolGuid
 [Depex]

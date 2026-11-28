@@ -37,6 +37,7 @@
   INF U3Pkg/Drivers/Storage/RooMsdcSnapshot/RooMsdcSnapshot.inf
   INF U3Pkg/Drivers/RooConsoleClear/RooConsoleClear.inf
   INF U3Pkg/Drivers/U3AcpiDxe/U3AcpiDxe.inf
+  INF U3Pkg/Drivers/WinBootPatch/WinBootPatch.inf
   INF U3Pkg/Drivers/RooUsbDevice/RooUsbDevice.inf
   INF MediatekPkg/Drivers/KeypadDxe/KeypadDxe.inf
   INF MediatekPkg/Drivers/GenericKeypadDeviceDxe/GenericKeypadDeviceDxe.inf

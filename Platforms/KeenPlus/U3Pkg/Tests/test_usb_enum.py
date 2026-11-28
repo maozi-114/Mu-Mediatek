@@ -38,7 +38,7 @@ static UINT64 clockv; static unsigned delays, counter_bad, counter_down, host_pe
 UINT8 MmioRead8(UINT32 a) {
  switch(a-BASE) {
  case 0:return address;case 1:return power;case 0x0e:return indexv;
- case 0x0a:{UINT8 v=events;events=0;return v;}
+ case 0x0a:return events;
  case 0x60:return devctl;case 0x18:assert(indexv==0);return count;
  case 0x20:assert(indexv==0 && ip<count);return in[ip++];
  default:assert(0);return 0;
@@ -50,12 +50,12 @@ UINT16 MmioRead16(UINT32 a) {
 void MmioWrite8(UINT32 a,UINT8 v) {
  switch(a-BASE) {case 0:address=v;break;case 1:power=v;break;case 0x0e:indexv=v;break;
  case 0x0b:usbe=v;break;
- case 0x20:assert(!indexv && op<sizeof out);out[op++]=v;break;
+ case 0x0a:events&=(UINT8)~v;break;case 0x20:assert(!indexv && op<sizeof out);out[op++]=v;break;
  default:assert(0);}
 }
 void MmioWrite16(UINT32 a,UINT16 v) {
  switch(a-BASE) {
- case 6:txe=v;return;case 8:rxe=v;return;
+ case 2: return; case 4: return; case 6:txe=v;return;case 8:rxe=v;return;
  case 0x12:
   assert(!indexv);
   if(v&ACKRX) {csr&=~RXREADY;count=ip=0;}

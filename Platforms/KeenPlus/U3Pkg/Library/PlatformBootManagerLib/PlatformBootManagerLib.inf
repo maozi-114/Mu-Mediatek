@@ -30,6 +30,9 @@
   U3SdFileProbe.c
   U3AcpiProbe.c
   U3HandoffProbe.c
+  U3KdConsoleMirror.c
+  U3KdProbe.c
+  U3KdProbePayload.c
   PlatformBm.h
 
 [Packages]
@@ -93,6 +96,7 @@
   gDfciStartOfBdsNotifyGuid
 
 [Protocols]
+  gEfiCpuArchProtocolGuid
   gEdkiiNonDiscoverableDeviceProtocolGuid
   gEfiDevicePathProtocolGuid
   gEfiGraphicsOutputProtocolGuid

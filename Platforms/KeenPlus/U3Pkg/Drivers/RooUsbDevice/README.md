@@ -16,18 +16,15 @@ This Stuart translation was checked against the installed edk2toolext:
 `VarDict.SetValue('BLD_*_U3_USB_ENUM_SELF_TEST','1',...)` followed by
 `GetAllBuildKeyValues('DEBUG')` returns `{'U3_USB_ENUM_SELF_TEST': '1'}`;
 `environment/uefi_build.py` appends each such pair as `-D key=value`.
-BaseTools `AutoGen/GenMake.py` emits command-line defines as make macros.
-The INF deliberately has **no local DEFINE** (the INF parser would substitute it
-before make and shadow the command-line value). Instead its GCC/CLANGPDB flags
-use `-DU3_USB_ENUM_SELF_TEST=0$(U3_USB_ENUM_SELF_TEST)`: make expands an absent
-macro to empty, yielding `0`, while explicit `1` yields `01` (C numeric true).
-Use only values `0` and `1`. Remove it or use
-`'BLD_*_U3_USB_ENUM_SELF_TEST=0'` to disable; rebuild the module/image when changing
-it. Verify the RooUsbDevice generated compile flags contain
-`-DU3_USB_ENUM_SELF_TEST=01`, and the module binary contains the unique string
+The U3 DSC conditionally supplies component-scoped GCC/CLANGPDB flags when
+this build define equals 1. An INF make-variable approach was tested in the full
+build and failed to propagate the define, so it is not used. Use only values
+`0` and `1`. Remove it or use `'BLD_*_U3_USB_ENUM_SELF_TEST=0'` to disable;
+rebuild the module/image when changing it. Verify the RooUsbDevice generated
+compile flags contain `-DU3_USB_ENUM_SELF_TEST=1`, and the module binary contains the unique string
 `[U3:USB:ENUM] experimental ffff:0001 EP0 attached, 15s dispatch poll`.
 The default-off production module must not contain that marker. Macro plumbing
-was source/runtime checked, but no whole-image build was run in this worktree.
+and the enabled full DEBUG image build were verified in the main checkout.
 Do not deploy the diagnostic image as a normal KDNET image.
 
 After successful normal PHY/detach/DMA preparation, and before publishing DBG2,

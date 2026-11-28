@@ -128,6 +128,19 @@ EnumSetup (ENUM_STATE *S, CONST UINT8 *P)
   EnumStall (S);
 }
 
+/* MediaTek MUSB status is W1C, not generic MUSB read-to-clear.
+ * Linux drivers/usb/musb/mediatek.c:mtk_musb_clearb/clearw reads then
+ * writes the observed bits back using the matching access width. */
+STATIC VOID
+EnumClearInterrupts (UINT8 Usb)
+{
+  UINT16 Tx = R16 (2);
+  UINT16 Rx = R16 (4);
+  W8 (0x0a, Usb);
+  W16 (2, Tx);
+  W16 (4, Rx);
+}
+
 /* One non-blocking service pass: never wait for host ACK inside EP0. */
 STATIC VOID
 EnumPoll (ENUM_STATE *S)
@@ -135,7 +148,7 @@ EnumPoll (ENUM_STATE *S)
   UINT8 Events = R8 (0x0a);
   UINT16 Csr, Count, I, Chunk;
   UINT8 Setup[8];
-  (VOID)R16 (2); (VOID)R16 (4); /* read-to-clear IRQ status */
+  EnumClearInterrupts (Events);
   W8 (0x0e, 0);
   if ((Events & (4U | 0x20U)) != 0) {
     EnumCancel (S);
@@ -190,7 +203,7 @@ EnumCleanup (ENUM_STATE *S, UINT8 SavedIndex)
   W8 (0x0b, 0); W16 (6, 0); W16 (8, 0);
   W8 (0, 0);
   W8 (0x0e, 0); W16 (0x12, FLUSH); W16 (0x12, 0);
-  (VOID)R8 (0x0a); (VOID)R16 (2); (VOID)R16 (4);
+  EnumClearInterrupts (R8 (0x0a));
   W8 (0x0e, SavedIndex);
   EnumCancel (S); S->Configuration = 0;
 }
