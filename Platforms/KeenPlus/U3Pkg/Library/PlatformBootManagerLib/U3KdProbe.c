@@ -16,24 +16,51 @@
 #include <Protocol/Cpu.h>
 #include <Library/UefiBootServicesTableLib.h>
 
-#define U3_CALLER_RVA        0x40fb0U
-#define U3_BL_SITE_RVA       0x1cdf8U
-#define U3_BL_ORIGINAL       0x97ffcd20U   // bl 0x10278 in the original build
-#define U3_PROBE_RVA         0x2680U       // zero padding inside .text
 #define U3_PROBE_SIZE        0x180U
 #define U3_SLOT_OFFSET       0x128U
 #define U3_SLOT_COUNT        3U
-#define U3_MIN_IMAGE_SIZE    (U3_BL_SITE_RVA + 4U)
 #define U3_MAX_IMAGE_SIZE    0x800000U
 #define U3_MAX_ATTEMPTS      64U
-#define U3_WINLOAD_VALIDATE_RVA 0xc55f0U
-#define U3_WINLOAD_VALIDATE_ORIG 0xa9bb53f3U  // ImgpValidateImageHash prologue
 
-#define U3_BL_FROM          (0x94000000U | (((U3_PROBE_RVA - U3_BL_SITE_RVA) >> 2) & 0x03FFFFFFU))
+typedef struct {
+  CONST CHAR8  *Name;
+  UINT32        CallerRva;
+  UINT32        BlSiteRva;
+  UINT32        BlOriginal;
+  UINT32        ProbeRva;
+  UINT32        ValidateRva;
+  UINT32        ValidateOrig;
+  UINT64        SlotConsole;
+  UINT64        SlotOutput;
+  UINT64        SlotEvent;
+} U3_WINLOAD_PROFILE;
 
-#define U3_SLOT_CONSOLE      0x232c28U     // winload global: firmware ConOut
-#define U3_SLOT_OUTPUT       0x418b0U      // winload EfiConOutOutputString
-#define U3_SLOT_EVENT        0x10278U      // original event wrapper
+STATIC CONST U3_WINLOAD_PROFILE mWinloadProfiles[] = {
+  {
+    "22621.2792",
+    0x40fb0U,
+    0x1cdf8U,
+    0x97ffcd20U,   // bl 0x10278
+    0x2680U,
+    0xc55f0U,
+    0xa9bb53f3U,   // ImgpValidateImageHash prologue
+    0x232c28U,     // firmware ConOut
+    0x418b0U,      // EfiConOutOutputString
+    0x10278U       // original event wrapper
+  },
+  {
+    "19045.3803",
+    0x35bd4U,
+    0x179c8U,
+    0x97ffd6f2U,   // bl 0xd590
+    0x1320U,
+    0xa3930U,
+    0xa9bb53f3U,   // ImgpValidateImageHash prologue
+    0x1e78a8U,     // firmware ConOut
+    0x362b8U,      // EfiConOutOutputString
+    0xd590U        // original event wrapper
+  }
+};
 
 extern CONST UINT8   mU3KdFailureProbe[];
 extern CONST UINT32  mU3KdFailureProbeSize;
@@ -115,14 +142,15 @@ U3RangeIsPlainMemory (
 STATIC
 VOID
 U3NeutraliseValidateHash (
-  IN UINT8  *Base
+  IN UINT8                     *Base,
+  IN CONST U3_WINLOAD_PROFILE  *Profile
   )
 {
-  UINT32                *Fn   = (UINT32 *)(Base + U3_WINLOAD_VALIDATE_RVA);
+  UINT32                *Fn   = (UINT32 *)(Base + Profile->ValidateRva);
   UINTN                  Page = (UINTN)Fn & ~(UINTN)(EFI_PAGE_SIZE - 1);
   EFI_CPU_ARCH_PROTOCOL *Cpu;
 
-  if (*Fn != U3_WINLOAD_VALIDATE_ORIG) {
+  if (*Fn != Profile->ValidateOrig) {
     DEBUG ((DEBUG_ERROR, "[U3:KD] validate hash word %08x unexpected\n", *Fn));
     return;
   }
@@ -142,32 +170,41 @@ U3NeutraliseValidateHash (
                                            EFI_MEMORY_WB | EFI_MEMORY_RO))) {
     DEBUG ((DEBUG_ERROR, "[U3:KD] validate hash RO restore failed\n"));
   }
-  DEBUG ((DEBUG_ERROR, "[U3:KD] validate hash neutralised base=%p\n", Base));
+  DEBUG ((DEBUG_ERROR, "[U3:KD] validate hash neutralised (%a) base=%p\n",
+          Profile->Name, Base));
 }
 
 STATIC
 VOID
 U3InstallProbe (
-  IN UINT8  *Base
+  IN UINT8                     *Base,
+  IN CONST U3_WINLOAD_PROFILE  *Profile
   )
 {
-  UINT32 *Site = (UINT32 *)(Base + U3_BL_SITE_RVA);
-  UINT64 *Slot = (UINT64 *)(Base + U3_PROBE_RVA + U3_SLOT_OFFSET);
-  UINT8  *Win  = Base + U3_PROBE_RVA;
+  UINT32 *Site = (UINT32 *)(Base + Profile->BlSiteRva);
+  UINT64 *Slot = (UINT64 *)(Base + Profile->ProbeRva + U3_SLOT_OFFSET);
+  UINT8  *Win  = Base + Profile->ProbeRva;
+  UINT32  ReturnRva = Profile->BlSiteRva + 4U;
+  UINT32  BlFrom    = 0x94000000U |
+                      (((Profile->ProbeRva - Profile->BlSiteRva) >> 2) & 0x03FFFFFFU);
   UINTN   i;
   UINTN   WinPage;
   UINTN   SitePage;
+  UINTN   ProtectStart;
+  UINTN   ProtectEnd;
   EFI_CPU_ARCH_PROTOCOL *Cpu;
 
-  if ((*Site != U3_BL_ORIGINAL) || (mU3KdFailureProbeSize > U3_PROBE_SIZE) ||
+  if ((*Site != Profile->BlOriginal) || (mU3KdFailureProbeSize > U3_PROBE_SIZE) ||
       (U3_SLOT_OFFSET + 8U * U3_SLOT_COUNT > mU3KdFailureProbeSize)) {
     DEBUG ((DEBUG_ERROR, "[U3:KD] guard site=%08x size=%u\n", *Site,
             (UINT32)mU3KdFailureProbeSize));
     return;
   }
 
-  WinPage  = (UINTN)Win  & ~(UINTN)(EFI_PAGE_SIZE - 1);
-  SitePage = (UINTN)Site & ~(UINTN)(EFI_PAGE_SIZE - 1);
+  WinPage      = (UINTN)Win  & ~(UINTN)(EFI_PAGE_SIZE - 1);
+  SitePage     = (UINTN)Site & ~(UINTN)(EFI_PAGE_SIZE - 1);
+  ProtectStart = WinPage < SitePage ? WinPage : SitePage;
+  ProtectEnd   = (WinPage > SitePage ? WinPage : SitePage) + EFI_PAGE_SIZE;
   if (EFI_ERROR (gBS->LocateProtocol (&gEfiCpuArchProtocolGuid, NULL,
                                       (VOID **)&Cpu))) {
     DEBUG ((DEBUG_ERROR, "[U3:KD] guard: no CPU arch protocol\n"));
@@ -175,9 +212,9 @@ U3InstallProbe (
   }
   // winload's .text is mapped read-only; writing through it raises a
   // permission fault (observed: FAR = base+0x2680, ESR 0x9600004F). Clear RO
-  // for the two touched pages only, and restore it before returning.
-  if (EFI_ERROR (Cpu->SetMemoryAttributes (Cpu, WinPage,
-                                           (SitePage + EFI_PAGE_SIZE) - WinPage,
+  // for the touched range only, and restore it before returning.
+  if (EFI_ERROR (Cpu->SetMemoryAttributes (Cpu, ProtectStart,
+                                           ProtectEnd - ProtectStart,
                                            EFI_MEMORY_WB))) {
     DEBUG ((DEBUG_ERROR, "[U3:KD] guard: cannot make .text writable\n"));
     return;
@@ -188,29 +225,31 @@ U3InstallProbe (
   for (i = 0; i < U3_PROBE_SIZE; ++i) {
     if (Win[i] != 0) {
       DEBUG ((DEBUG_ERROR, "[U3:KD] guard offset=%u not padding\n", (UINT32)i));
-      Cpu->SetMemoryAttributes (Cpu, WinPage,
-                                (SitePage + EFI_PAGE_SIZE) - WinPage,
+      Cpu->SetMemoryAttributes (Cpu, ProtectStart, ProtectEnd - ProtectStart,
                                 EFI_MEMORY_WB | EFI_MEMORY_RO);
       return;
     }
   }
 
   CopyMem ((VOID *)Win, mU3KdFailureProbe, mU3KdFailureProbeSize);
-  Slot[0] = U3_SLOT_CONSOLE;
-  Slot[1] = U3_SLOT_OUTPUT;
-  Slot[2] = U3_SLOT_EVENT;
+  *(UINT32 *)(Win + 0x3cU) = 0x52800013U | ((ReturnRva & 0xFFFFU) << 5);
+  *(UINT32 *)(Win + 0x40U) = 0x72A00013U | (((ReturnRva >> 16) & 0xFFFFU) << 5);
+  Slot[0] = Profile->SlotConsole;
+  Slot[1] = Profile->SlotOutput;
+  Slot[2] = Profile->SlotEvent;
   U3SyncCode ((VOID *)Win, U3_PROBE_SIZE);
 
-  *Site = U3_BL_FROM;
+  *Site = BlFrom;
   U3SyncCode (Site, sizeof (*Site));
 
   // Restore the original read-only protection before returning to the loader.
-  if (EFI_ERROR (Cpu->SetMemoryAttributes (Cpu, WinPage,
-                                           (SitePage + EFI_PAGE_SIZE) - WinPage,
+  if (EFI_ERROR (Cpu->SetMemoryAttributes (Cpu, ProtectStart,
+                                           ProtectEnd - ProtectStart,
                                            EFI_MEMORY_WB | EFI_MEMORY_RO))) {
     DEBUG ((DEBUG_ERROR, "[U3:KD] probe installed, RO restore failed\n"));
   }
-  DEBUG ((DEBUG_ERROR, "[U3:KD] probe installed base=%p bl=%08x\n", Base, *Site));
+  DEBUG ((DEBUG_ERROR, "[U3:KD] probe installed (%a) base=%p bl=%08x\n",
+          Profile->Name, Base, *Site));
 }
 
 STATIC
@@ -226,14 +265,14 @@ U3GetMemoryMap (
 {
   EFI_STATUS  Status;
   UINTN       Caller = (UINTN)__builtin_return_address (0);
-  UINT8       *Base  = (UINT8 *)(Caller - U3_CALLER_RVA);
+  UINTN       Index;
 
   Status = mU3OriginalGetMemoryMap (MemoryMapSize, MemoryMap, MapKey,
                                     DescriptorSize, DescriptorVersion);
   // Many EFI applications call GetMemoryMap, and the caller ordering is not
   // stable across builds, so a non-match must not disable later attempts.
   // Only a successful install (or an exhausted budget) stops inspection.
-  if (EFI_ERROR (Status) || mU3Decided || (Caller <= U3_CALLER_RVA)) {
+  if (EFI_ERROR (Status) || mU3Decided) {
     return Status;
   }
   if (++mU3Attempts > U3_MAX_ATTEMPTS) {
@@ -241,40 +280,51 @@ U3GetMemoryMap (
     DEBUG ((DEBUG_ERROR, "[U3:KD] giving up after %u calls\n", mU3Attempts));
     return Status;
   }
-  // Cheap shape test first; page alignment is not true of arbitrary code.
-  if ((((UINTN)Base) & (EFI_PAGE_SIZE - 1)) != 0) {
-    return Status;
-  }
-  // Two phases: only the first page is dereferenced before the map proves it
-  // is ordinary mapped RAM; the full image range is then proven from the
-  // headers before any header beyond that page is read.
-  if (!U3RangeIsPlainMemory ((UINTN)Base, EFI_PAGE_SIZE, MemoryMap,
-                             *MemoryMapSize, *DescriptorSize)) {
-    DEBUG ((DEBUG_ERROR, "[U3:KD] caller %p not mapped RAM\n", (VOID *)Caller));
-    return Status;
-  }
-  {
-    UINT32 Nt   = *(UINT32 *)(Base + 0x3C);
+  for (Index = 0; Index < ARRAY_SIZE (mWinloadProfiles); ++Index) {
+    CONST U3_WINLOAD_PROFILE *Profile = &mWinloadProfiles[Index];
+    UINT8 *Base;
+    UINT32 Nt;
     UINT32 Size;
+    UINT32 MinSize;
+
+    if (Caller <= Profile->CallerRva) {
+      continue;
+    }
+    Base = (UINT8 *)(Caller - Profile->CallerRva);
+    // Cheap shape test first; page alignment is not true of arbitrary code.
+    if ((((UINTN)Base) & (EFI_PAGE_SIZE - 1)) != 0) {
+      continue;
+    }
+    // Two phases: only the first page is dereferenced before the map proves it
+    // is ordinary mapped RAM; the full image range is then proven from the
+    // headers before any header beyond that page is read.
+    if (!U3RangeIsPlainMemory ((UINTN)Base, EFI_PAGE_SIZE, MemoryMap,
+                               *MemoryMapSize, *DescriptorSize)) {
+      continue;
+    }
+    Nt = *(UINT32 *)(Base + 0x3C);
     if ((*(UINT16 *)Base != 0x5A4D) ||
         (Nt > 0x1000) ||
         (*(UINT32 *)(Base + Nt) != 0x00004550) ||
         (*(UINT16 *)(Base + Nt + 4) != 0xAA64)) {
-      DEBUG ((DEBUG_ERROR, "[U3:KD] caller %p PE mismatch\n", (VOID *)Caller));
-      return Status;
+      continue;
     }
+    MinSize = (Profile->BlSiteRva > Profile->ValidateRva ?
+               Profile->BlSiteRva + 4U : Profile->ValidateRva + 8U);
     Size = *(UINT32 *)(Base + Nt + 0x18 + 0x38);   // PE32+ SizeOfImage
-    if ((Size < U3_MIN_IMAGE_SIZE) || (Size > U3_MAX_IMAGE_SIZE) ||
+    if ((Size < MinSize) || (Size > U3_MAX_IMAGE_SIZE) ||
         !U3RangeIsPlainMemory ((UINTN)Base, Size, MemoryMap, *MemoryMapSize,
                                *DescriptorSize)) {
-      DEBUG ((DEBUG_ERROR, "[U3:KD] caller %p size=%x not covered\n",
-              (VOID *)Caller, Size));
-      return Status;
+      continue;
     }
+    if (*(UINT32 *)(Base + Profile->BlSiteRva) != Profile->BlOriginal) {
+      continue;
+    }
+    U3NeutraliseValidateHash (Base, Profile);
+    U3InstallProbe (Base, Profile);
+    mU3Decided = TRUE;
+    break;
   }
-  U3NeutraliseValidateHash (Base);
-  U3InstallProbe (Base);
-  mU3Decided = TRUE;
   return Status;
 }
 
