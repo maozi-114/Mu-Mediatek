@@ -8,6 +8,12 @@
 #include <Library/UefiBootServicesTableLib.h>
 #include <Library/UefiLib.h>
 #include "U3DsdtAml.h"
+#ifndef U3_TOUCH_TEST
+#define U3_TOUCH_TEST 0
+#endif
+#if U3_TOUCH_TEST
+#include "U3TouchSsdt.h"
+#endif
 
 typedef struct {
   EFI_ACPI_6_5_MULTIPLE_APIC_DESCRIPTION_TABLE_HEADER Header;
@@ -64,7 +70,7 @@ U3AcpiEntry (EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
   EFI_ACPI_6_5_FIXED_ACPI_DESCRIPTION_TABLE *Fadt;
   EFI_ACPI_6_5_GENERIC_TIMER_DESCRIPTION_TABLE *Gtdt;
   U3_MADT *Madt;
-  UINTN Keys[4];
+  UINTN Keys[5];
   UINTN Count;
   UINTN Index;
   VOID *Rsdp;
@@ -157,6 +163,13 @@ U3AcpiEntry (EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
   Status = Install (Protocol, &Gtdt->Header, &Keys[Count]);
   if (EFI_ERROR (Status)) goto Rollback;
   Count++;
+#if U3_TOUCH_TEST
+  Status = Protocol->InstallAcpiTable (Protocol, (VOID *)mU3TouchSsdt,
+                                       sizeof (mU3TouchSsdt), &Keys[Count]);
+  DEBUG ((DEBUG_ERROR, "[U3:TOUCH] test SSDT status=%r\n", Status));
+  if (EFI_ERROR (Status)) goto Rollback;
+  Count++;
+#endif
   Rsdp = NULL;
   Status = EfiGetSystemConfigurationTable (&gEfiAcpi20TableGuid, &Rsdp);
   DEBUG ((DEBUG_ERROR, "[U3:ACPI-DYN] Locate ACPI 2.0 status=%r RSDP=%p\n", Status, Rsdp));
