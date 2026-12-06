@@ -8,6 +8,7 @@
 [Sources]
   U3AcpiDxe.c
   U3DsdtAml.h
+  U3TouchSsdt.h
 [Packages]
   MdePkg/MdePkg.dec
 [LibraryClasses]

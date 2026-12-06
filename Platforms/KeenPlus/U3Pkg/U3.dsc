@@ -24,6 +24,9 @@
   BUILD_TARGETS                  = DEBUG|RELEASE
   SKUID_IDENTIFIER               = DEFAULT
   FLASH_DEFINITION               = U3Pkg/U3.fdf
+!ifndef $(U3_TOUCH_TEST)
+  DEFINE U3_TOUCH_TEST            = 0
+!endif
 
 [LibraryClasses.common]
   PlatformMemoryMapLib|U3Pkg/Library/PlatformMemoryMapLib/PlatformMemoryMapLib.inf
@@ -82,7 +85,13 @@
   U3Pkg/Drivers/Storage/RooMsdcSnapshot/RooMsdcSnapshot.inf
   U3Pkg/Drivers/RooSimpleFb/SimpleFbDxe.inf
   U3Pkg/Drivers/RooConsoleClear/RooConsoleClear.inf
-  U3Pkg/Drivers/U3AcpiDxe/U3AcpiDxe.inf
+  U3Pkg/Drivers/U3AcpiDxe/U3AcpiDxe.inf {
+!if $(U3_TOUCH_TEST) == 1
+    <BuildOptions>
+      GCC:*_*_*_CC_FLAGS = -DU3_TOUCH_TEST=1
+      CLANGPDB:*_*_*_CC_FLAGS = -DU3_TOUCH_TEST=1
+!endif
+  }
   U3Pkg/Drivers/WinBootPatch/WinBootPatch.inf
   U3Pkg/Drivers/RooUsbDevice/RooUsbDevice.inf {
 !if $(U3_USB_ENUM_SELF_TEST) == 1
